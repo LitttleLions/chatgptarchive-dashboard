@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChatGPT Dashboard</title>
+    <link rel="stylesheet" href="./src/style.css">
+    <script src="./libs/marked.min.js" defer></script>
+    <script src="./libs/chart.umd.min.js" defer></script>
+</head>
+
+<body>
+    <div class="sidebar">
+        <a href="/" class="logo" onclick="event.preventDefault(); window.renderDashboard();">
+            <span>●</span> ChatGPT Dashboard
+        </a>
+
+        <div class="nav-section">
+            <div class="nav-title">PARA Overview</div>
+            <a href="#" class="nav-item active" data-view="dashboard">
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-view="projects">
+                <span>Projects</span>
+                <span class="count" id="count-projects">0</span>
+            </a>
+            <a href="#" class="nav-item" data-view="areas">
+                <span>Areas</span>
+                <span class="count" id="count-areas">0</span>
+            </a>
+            <a href="#" class="nav-item" data-view="resources">
+                <span>Resources</span>
+                <span class="count" id="count-resources">0</span>
+            </a>
+            <a href="#" class="nav-item" data-view="archives">
+                <span>Archives</span>
+                <span class="count" id="count-archives">0</span>
+            </a>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-title">Meta Data</div>
+            <a href="#" onclick="openFile('_meta/decision-log.md'); return false;" class="nav-item">Decision Log</a>
+            <a href="#" onclick="openFile('_meta/cross-references.md'); return false;" class="nav-item">Cross-Refs</a>
+            <a href="#" onclick="openFile('_meta/patterns.md'); return false;" class="nav-item">Patterns</a>
+            <a href="#" onclick="openFile('_meta/summaries.md'); return false;" class="nav-item">Summaries</a>
+            <a href="#" onclick="openFile('_meta/stats.md'); return false;" class="nav-item">Stats File</a>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-title">🧠 Insights</div>
+            <a href="#" onclick="renderInsightView('best-prompts'); return false;" class="nav-item">Best Prompts</a>
+            <a href="#" onclick="renderInsightView('evolution'); return false;" class="nav-item">Evolution Timeline</a>
+            <a href="#" onclick="renderInsightView('topic-frequency'); return false;" class="nav-item">Topic
+                Frequency</a>
+            <a href="#" onclick="renderInsightView('decision-patterns'); return false;" class="nav-item">Decision
+                Patterns</a>
+            <a href="#" onclick="renderInsightView('thinking-evolution'); return false;" class="nav-item">Thinking
+                Evolution</a>
+            <a href="#" onclick="renderInsightView('collaboration-analysis'); return false;" class="nav-item">AI Collab
+                Style</a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <header>
+            <h1 id="page-title">Dashboard</h1>
+            <input type="text" class="search-bar" placeholder="Loading search...">
+        </header>
+
+        <div id="app">
+            <!-- Content injected by main.js -->
+            <div class="loading">Loading data...</div>
+        </div>
+    </div>
+
+    <div class="context-sidebar" id="context-sidebar">
+        <div class="context-icon" id="ctx-icon">💡</div>
+        <div class="context-title" id="ctx-title">About this Page</div>
+        <div class="context-text" id="context-text">Loading...</div>
+        <div class="data-source" id="ctx-source"></div>
+    </div>
+
+    <script type="module" src="./src/main.js?v=7"></script>
+</body>
+
+</html>

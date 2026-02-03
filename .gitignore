@@ -1,0 +1,40 @@
+# Virtual environment
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+.python-version
+
+# Large files
+archiv.*/conversations.json
+knowledge-base/_raw/
+knowledge-base/_assets/
+
+# Temporary
+.DS_Store
+*.tmp
+
+# Node
+node_modules/
+dist/
+.env
+
+# Editor
+.idea/
+.vscode/
+
+# Private Knowledge Base Content
+knowledge-base/1-Projects/
+knowledge-base/2-Areas/
+knowledge-base/3-Resources/
+knowledge-base/4-Archives/
+knowledge-base/_raw/
+knowledge-base/_meta/
+knowledge-base/_assets/
+knowledge-base/dashboard/public/content/
+knowledge-base/dashboard/public/data.json
+
+# Archive
+archiv.*/

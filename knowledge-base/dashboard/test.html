@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Test</title>
+</head>
+
+<body>
+    <h1>Simple Test</h1>
+    <p>If you see this instantly, Vite works fine.</p>
+    <script>
+        console.log('Test loaded at:', new Date().toISOString());
+        fetch('./data.json')
+            .then(res => res.json())
+            .then(data => {
+                console.log('data.json loaded, size:', JSON.stringify(data).length);
+                document.body.innerHTML += `<p>✓ data.json loaded (${Object.keys(data).length} keys)</p>`;
+            })
+            .catch(e => {
+                console.error('Error loading data.json:', e);
+                document.body.innerHTML += `<p style="color:red">✗ Error: ${e.message}</p>`;
+            });
+    </script>
+</body>
+
+</html>
